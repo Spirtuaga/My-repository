@@ -1,4 +1,5 @@
-#include <iostream>
+#include <iostream> //Базовые типы ввод и вывод
+#include <string> //Строка
 
 class Point //Класс двухмерная координата
 {
@@ -7,26 +8,35 @@ class Point //Класс двухмерная координата
     int y;
 
   public:
-    //Геттер для Y
-    int GetY()
-    {
-      return y;
-    }
-    //Сеттер для Y
-    void SetY(int valueY)
-    {
-      y = valueY;
-    }
-    //Геттер для X
-    int GetX()
-    {
-      return x;
-    }
-    //Сеттер для X
-    void SetX(int valueX)
+    //Конструктор
+    Point(int valueX, int valueY)
     {
       x = valueX;
+      y = valueY;
     }
+
+    //Перегрузка конструктора
+    Point()
+    {
+      x = 0;
+      y = 0;
+    }
+
+    //Перегрузка конструктора
+    Point(int valueX, bool boolean)
+    {
+      x = valueX;
+      
+      if (boolean)
+      {
+        y = 1;
+      }
+      else
+      {
+        y = 0;
+      }
+    }
+
     //Вывод X и Y
     void Print()
     {
@@ -34,34 +44,16 @@ class Point //Класс двухмерная координата
     }
 };
 
-class CoffeGrinder //Класс с инкапсуляцией
-{
-  private:
-    bool CheckVolt() //Возмежен ли запуск
-    {
-      return true;
-    }
-
-  public:
-    void Start() //Если возможен, то Start, иначе ошибка
-    {
-      bool VoltNorm = CheckVolt();
-
-      if (VoltNorm)
-      {
-        std::cout << "Start!\n";
-      }
-      else
-      {
-        std::cout << "Error!\n";
-      }
-    }
-};
-
 int main()
 {
-  CoffeGrinder a;
-  a.Start();
+  Point a;
+  a.Print();
+
+  Point b(10, 15);
+  b.Print();
+
+  Point c(12, true);
+  c.Print();
 
   return 0;
 }
