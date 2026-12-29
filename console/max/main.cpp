@@ -1,59 +1,43 @@
 #include <iostream> //Базовые типы ввод и вывод
 #include <string> //Строка
 
-class Point //Класс двухмерная координата
+class Class
 {
   private:
-    int x;
-    int y;
+    int* data;
 
   public:
-    //Конструктор
-    Point(int valueX, int valueY)
+    Class(int size) //Конструктор
     {
-      x = valueX;
-      y = valueY;
-    }
+      data = new int[size];
 
-    //Перегрузка конструктора
-    Point()
-    {
-      x = 0;
-      y = 0;
-    }
-
-    //Перегрузка конструктора
-    Point(int valueX, bool boolean)
-    {
-      x = valueX;
-      
-      if (boolean)
+      for (int i = 0; i < size; i++)
       {
-        y = 1;
+        data[i] = i;
       }
-      else
-      {
-        y = 0;
-      }
+
+      std::cout << "Start!\n";
     }
 
-    //Вывод X и Y
-    void Print()
+    ~Class() //Деструктор
     {
-      std::cout << "X = " << x << "\t Y = " << y << "\n";
+      delete[] data;
+      std::cout << "Деструктор!\t" << data << "\n";
     }
 };
 
+void Foo()
+{
+  std::cout << "Start Foo!\n";
+  Class a(15);
+  std::cout << "Finish Foo!\n";
+}
+
 int main()
 {
-  Point a;
-  a.Print();
-
-  Point b(10, 15);
-  b.Print();
-
-  Point c(12, true);
-  c.Print();
+  setlocale(LC_ALL, "ru");
+  
+  Foo();
 
   return 0;
 }
